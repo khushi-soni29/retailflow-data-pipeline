@@ -1,0 +1,39 @@
+version: 2
+
+models:
+  - name: mart_daily_revenue
+    description: "Daily revenue aggregated by category. One row per date + category."
+    columns:
+      - name: order_date
+        tests:
+          - not_null
+      - name: category
+        tests:
+          - not_null
+      - name: revenue
+        tests:
+          - not_null
+
+  - name: mart_product_performance
+    description: "Sales and return metrics per product"
+    columns:
+      - name: product_id
+        tests:
+          - unique
+          - not_null
+      - name: return_rate_pct
+        tests:
+          - not_null
+
+  - name: mart_customer_segments
+    description: "Customer purchase behaviour and RFM segments"
+    columns:
+      - name: customer_id
+        tests:
+          - unique
+          - not_null
+      - name: customer_segment
+        tests:
+          - not_null
+          - accepted_values:
+              values: ['Champion', 'Loyal', 'Recent', 'At Risk', 'Lost', 'No Purchase']

@@ -1,0 +1,16 @@
+# dbt compiled files
+target/
+dbt_packages/
+logs/
+
+# Python
+__pycache__/
+*.pyc
+myenv/
+.env
+
+dashboard/secrets.toml
+
+# OS
+.DS_Store
+Thumbs.db

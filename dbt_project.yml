@@ -1,0 +1,20 @@
+name: 'retail_project'
+version: '1.0.0'
+
+profile: 'retail_project'
+
+model-paths: ["models"]
+test-paths: ["tests"]
+macro-paths: ["macros"]
+
+target-path: "target"
+clean-targets: ["target", "dbt_packages"]
+
+models:
+  retail_project:
+    staging:
+      +schema: STAGING        # models here → RETAIL_DB.STAGING
+      +materialized: view     # staging = views (lightweight)
+    marts:
+      +schema: MARTS          # models here → RETAIL_DB.MARTS
+      +materialized: table    # marts = tables (fast for dashboards)

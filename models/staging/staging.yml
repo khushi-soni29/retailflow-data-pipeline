@@ -1,0 +1,91 @@
+version: 2
+
+models:
+  - name: stg_customers
+    description: "Cleaned customer data from RAW source"
+    columns:
+      - name: customer_id
+        description: "Primary key — unique per customer"
+        tests:
+          - unique
+          - not_null
+
+      - name: customer_email
+        description: "Customer email address"
+        tests:
+          - not_null
+          - unique         # emails must be unique too
+
+      - name: days_since_signup
+        description: "Days since customer signed up"
+        tests:
+          - not_null
+
+  - name: stg_products
+    description: "Cleaned product catalog"
+    columns:
+      - name: product_id
+        tests:
+          - unique
+          - not_null
+
+      - name: category
+        tests:
+          - not_null
+          - accepted_values:
+              values: ['Electronics', 'Clothing', 'Home & Kitchen', 'Sports', 'Books']
+
+      - name: unit_price
+        tests:
+          - not_null
+
+  - name: stg_orders
+    description: "Cleaned orders with derived columns"
+    columns:
+      - name: order_id
+        tests:
+          - unique
+          - not_null
+
+      - name: customer_id
+        tests:
+          - not_null
+          - relationships:        # foreign key check
+              to: ref('stg_customers')
+              field: customer_id
+
+      - name: product_id
+        tests:
+          - not_null
+          - relationships:
+              to: ref('stg_products')
+              field: product_id
+
+      - name: status
+        tests:
+          - accepted_values:
+              values: ['completed', 'pending', 'shipped', 'cancelled']
+
+      - name: total_amount
+        tests:
+          - not_null
+
+  - name: stg_returns
+    description: "Cleaned returns data"
+    columns:
+      - name: return_id
+        tests:
+          - unique
+          - not_null
+
+      - name: order_id
+        tests:
+          - not_null
+          - relationships:
+              to: ref('stg_orders')
+              field: order_id
+
+      - name: return_reason
+        tests:
+          - accepted_values:
+              values: ['Defective', 'Wrong item', 'Changed mind', 'Better price found']
